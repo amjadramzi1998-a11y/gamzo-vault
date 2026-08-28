@@ -3,7 +3,7 @@ import SearchBar from "../components/SearchBar";
 import CategoryCard from "../components/CategoryCard";
 import { supabase } from "../lib/supabase";
 import Hero from "../components/Hero";
-import ProductSection from "../components/ProductSection";
+import LiveProducts from "../components/LiveProducts";
 import SiteRating from "@/components/SiteRating";
 import SiteComments from "@/components/SiteComments";
 
@@ -134,40 +134,7 @@ export default async function Home() {
         </section>
 
         {/* Products */}
-<ProductSection
-  title="💻 Laptop"
-  products={laptops}
-  href="/laptops"
-/> 
-        <ProductSection
-          title="🎮 أحدث الألعاب"
-          products={games}
-          href="/games"
-        />
-
-        <ProductSection
-          title="🕹️ أجهزة PlayStation"
-          products={playstation}
-          href="/playstation"
-        />
-
-        <ProductSection
-          title="🎧 أحدث الإكسسوارات"
-          products={accessories}
-          href="/accessories"
-        />
-
-        <ProductSection
-          title="🛠️ أحدث الخدمات"
-          products={services}
-          href="/services"
-        />
-
-        <ProductSection
-          title="🔥 أحدث العروض"
-          products={offers}
-          href="/offers"
-        />
+<LiveProducts />
 
         {/* Comments */}
         <SiteComments />
