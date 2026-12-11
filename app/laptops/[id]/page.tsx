@@ -5,6 +5,8 @@ import Header from "@/components/Header";
 import AddToCartButton from "@/components/AddToCartButton";
 import { supabase } from "@/lib/supabase";
 
+export const dynamic = "force-dynamic";
+
 type Props = {
   params: Promise<{
     id: string;
@@ -21,25 +23,6 @@ type Laptop = {
   video_url?: string;
 };
 
-// مهم جدًا مع output: "export"
-export async function generateStaticParams() {
-  const { data, error } = await supabase
-    .from("products")
-    .select("id")
-    .eq("category", "laptops");
-
-  if (error) {
-    console.error("Error loading laptop IDs:", error);
-    return [];
-  }
-
-  return (
-    data?.map((laptop) => ({
-      id: String(laptop.id),
-    })) || []
-  );
-}
-
 export default async function LaptopDetailsPage({ params }: Props) {
   const { id } = await params;
 
@@ -51,6 +34,8 @@ export default async function LaptopDetailsPage({ params }: Props) {
     .single();
 
   if (error || !laptop) {
+    console.error("Error loading laptop:", error);
+
     return (
       <main className="min-h-screen bg-black text-white">
         <Header />
@@ -220,7 +205,6 @@ export default async function LaptopDetailsPage({ params }: Props) {
 
             {/* Description */}
             <div className="mb-8">
-
               <h2 className="text-xl font-bold mb-3">
                 المواصفات
               </h2>
@@ -238,7 +222,6 @@ export default async function LaptopDetailsPage({ params }: Props) {
               >
                 {laptop.description || "لا توجد مواصفات مضافة حاليًا."}
               </div>
-
             </div>
 
             {/* Add To Cart */}
@@ -278,4 +261,3 @@ export default async function LaptopDetailsPage({ params }: Props) {
     </main>
   );
 }
-
