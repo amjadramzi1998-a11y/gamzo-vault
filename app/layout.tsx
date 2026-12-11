@@ -1,9 +1,11 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Orbitron } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import VisitorTracker from "@/components/VisitorTracker";
+import ScrollRestoration from "@/components/ScrollRestoration";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,6 +16,7 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
 const orbitron = Orbitron({
   variable: "--font-orbitron",
   subsets: ["latin"],
@@ -30,13 +33,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-   <html
-  lang="ar"
-  className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} h-full antialiased`}
-
+    <html
+      lang="ar"
+      className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-
         <Toaster
           position="top-center"
           toastOptions={{
@@ -49,11 +50,13 @@ export default function RootLayout({
             },
           }}
         />
-<VisitorTracker />
+
+        <VisitorTracker />
+        <ScrollRestoration />
+
         {children}
 
         <Footer />
-
       </body>
     </html>
   );

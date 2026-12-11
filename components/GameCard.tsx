@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -30,6 +31,14 @@ export default function GameCard({ game }: { game: Product }) {
       : game.category === "services"
       ? `/services/${game.id}`
       : `/offers/${game.id}`;
+
+  function saveReturnCard() {
+    sessionStorage.setItem("atom-return-path", window.location.pathname);
+    sessionStorage.setItem(
+      "atom-return-card",
+      `atom-product-card-${game.id}`
+    );
+  }
 
   const buttonText =
     game.category === "games"
@@ -91,6 +100,7 @@ export default function GameCard({ game }: { game: Product }) {
 
   return (
     <div
+      id={`atom-product-card-${game.id}`}
       className="
         relative
         group
@@ -151,7 +161,7 @@ export default function GameCard({ game }: { game: Product }) {
       )}
 
       {/* Product Image */}
-      <Link href={link}>
+      <Link href={link} onClick={saveReturnCard}>
         <div className="relative w-full h-64 overflow-hidden bg-zinc-900">
           <Image
             src={game.image}
@@ -369,6 +379,7 @@ export default function GameCard({ game }: { game: Product }) {
         {/* View Product */}
         <Link
           href={link}
+          onClick={saveReturnCard}
           className="
             block
             w-full

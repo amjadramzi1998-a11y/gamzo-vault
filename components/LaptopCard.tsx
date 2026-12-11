@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -20,6 +21,14 @@ export default function LaptopCard({ laptop }: { laptop: Laptop }) {
   const isOutOfStock = stock <= 0;
   const isLastItem = stock === 1;
 
+  function saveReturnCard() {
+    sessionStorage.setItem("atom-return-path", window.location.pathname);
+    sessionStorage.setItem(
+      "atom-return-card",
+      `atom-laptop-card-${laptop.id}`
+    );
+  }
+
   function handleAddToCart() {
     if (isOutOfStock) {
       toast.error("اللابتوب غير متاح حاليًا ❌");
@@ -38,6 +47,7 @@ export default function LaptopCard({ laptop }: { laptop: Laptop }) {
 
   return (
     <div
+      id={`atom-laptop-card-${laptop.id}`}
       className="
         relative
         group
@@ -53,7 +63,7 @@ export default function LaptopCard({ laptop }: { laptop: Laptop }) {
       "
     >
       {/* Laptop Image */}
-      <Link href={`/laptops/${laptop.id}`}>
+      <Link href={`/laptops/${laptop.id}`} onClick={saveReturnCard}>
         <div className="relative w-full h-64 overflow-hidden bg-zinc-900">
 
           <Image
@@ -181,6 +191,7 @@ export default function LaptopCard({ laptop }: { laptop: Laptop }) {
         {/* View Laptop */}
         <Link
           href={`/laptops/${laptop.id}`}
+          onClick={saveReturnCard}
           className="
             block
             w-full
